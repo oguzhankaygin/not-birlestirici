@@ -1,4 +1,4 @@
-import { METIN_SINIRI } from './outline.js';
+const METIN_SINIRI = 100_000;
 
 export const DOSYA_SINIRI = 15 * 1024 * 1024;
 export const PDF_SAYFA_SINIRI = 80;
@@ -145,7 +145,7 @@ export function wordXmlMetni(xml, stiller = '') {
     else if (liste && numId !== '0') metin = '  '.repeat(/^[0-8]$/.test(ilvl) ? Number(ilvl) : 0) + '- ' + metin;
     satirlar.push(metin);
   });
-  const metin = satirlar.join('\n');
+  const metin = satirlar.join('\n\n');
   kontrol();
   return metin;
 }
@@ -392,7 +392,7 @@ function belgeSatirlari(sayfa) {
       satirlar[satirlar.length - 1] = birlestir(onceki, s.yazi);
       continue;
     } else {
-      satirlar.push((s.seviye == null ? '' : '  '.repeat(s.seviye) + '- ') + s.icerik);
+      satirlar.push((s.seviye == null || SIRALI.test(s.yazi) ? '' : '  '.repeat(s.seviye) + '- ') + s.icerik);
     }
     son = s;
   }
@@ -409,7 +409,7 @@ function slaytSatirlari(sayfa) {
     if (onceki && !madde && !/[.!?…:]$/u.test(onceki) && seviye >= sonSeviye && /^\p{Ll}/u.test(yazi)) {
       satirlar[satirlar.length - 1] = birlestir(onceki, yazi);
     } else {
-      satirlar.push('  '.repeat(seviye) + '- ' + icerik);
+      satirlar.push('  '.repeat(seviye) + (SIRALI.test(yazi) ? '' : '- ') + icerik);
       sonSeviye = seviye;
     }
   }
@@ -436,7 +436,7 @@ export function pdfNotMetni(sayfalar, toplam = sayfalar.length) {
     }
     for (const satir of slayt ? slaytSatirlari(govde) : belgeSatirlari(govde)) satirlar.push(satir);
   }
-  return sonuc(satirlar.join('\n'), 'pdf', slayt ? 'slayt' : 'belge', Math.max(0, toplam - okunan.length));
+  return sonuc(satirlar.join('\n\n'), 'pdf', slayt ? 'slayt' : 'belge', Math.max(0, toplam - okunan.length));
 }
 
 let pdfjs;
@@ -444,7 +444,7 @@ async function pdfMetni(arabellek) {
   try {
     pdfjs ??= await import('./vendor/pdf.min.mjs');
   } catch {
-    const hata = new Error('PDF okuyucu yüklenemedi. PDF okuyucu ilk kullanımda internetten bir kez indirilir; Word (.docx), .md ve .txt dosyaları ile yapıştırma çevrimdışı da çalışır.');
+    const hata = new Error('PDF okuyucu yüklenemedi. PDF okuyucu ilk kullanımda internet bağlantısı gerektirebilir; Word (.docx), .md ve .txt dosyaları ile yapıştırma çevrimdışı da çalışır.');
     hata.name = 'PdfOkuyucuYok';
     throw hata;
   }

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#105c55">
+<title>Not Birleştirici</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg">
+<link rel="stylesheet" href="stil.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><img src="ikon.svg" width="40" height="40" alt=""><h1>Not Birleştirici</h1>
+<button id="sil">Verilerimi sil</button></header>
+<main>
+<aside>
+<h2>Not parçaları</h2>
+<p>Dosyaları ekle, sıralarını belirle. Ortak başlıklar birleşir, tekrarlar ayıklanır.</p>
+<input id="dosya" type="file" multiple accept=".pdf,.docx,.md,.txt" aria-label="Not dosyaları" hidden>
+<button id="birak"><svg viewBox="0 0 32 32" width="32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 22V4m-7 7 7-7 7 7M5 19v8h22v-8"/></svg>
+Dosya seç veya buraya bırak<small>PDF, DOCX, TXT, MD · 20 dosya · 15 MB/adet</small></button>
+<label for="not">Metin yapıştır</label>
+<textarea id="not" rows="5" placeholder="# Konu başlığı&#10;Ders notlarını buraya yazabilirsin…"></textarea>
+<div class="satir"><button id="ekle" class="ana">+ Parça ekle</button><button id="ornek">Örnek notlarla dene</button></div>
+<div id="kartlar"></div>
+<details id="foto"><summary>Fotoğrafları Claude'a yazdır</summary>
+<p>Tarayıcı fotoğraf okumaz. İstemi kopyala, Claude’da fotoğrafları ekle ve istemi yapıştır. Yanıtı yukarıdaki metin alanına yapıştırıp parça ekle.</p>
+<textarea id="fotoMetin" aria-label="Fotoğraf istemi" readonly rows="4"></textarea>
+<button data-kopya="fotoMetin">İstemi kopyala</button> <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude'da aç ↗</a></details>
+<p class="bilgi">Dosyalar cihazında işlenir. Sayfayı kapattığında notlar silinir. Claude’a yalnızca kendin paylaştığın bilgiler gider.</p>
+</aside>
+<section>
+<div class="satir"><h2>Çalışma belgesi</h2><label><input type="checkbox" id="kaynak"> Kaynakları göster</label></div>
+<div id="bos">
+<svg width="155" viewBox="0 0 160 138" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
+<rect x="22" y="25" width="80" height="98" rx="6" fill="var(--soluk)" transform="rotate(-13 62 74)"/>
+<rect x="58" y="17" width="78" height="103" rx="6" fill="var(--kagit)" transform="rotate(9 97 68)"/>
+<rect x="43" y="22" width="78" height="104" rx="5" fill="var(--kagit)"/>
+<path d="M57 43h43" stroke="#eeb344" stroke-width="9"/><path d="M57 60h49M57 72h36M57 84h49M57 96h30M57 108h40"/>
+<path d="M127 3v20M117 13h20M12 15v12M6 21h12"/></svg>
+<h3>Notların burada birleşecek</h3><p>Bir dosya veya metin eklediğinde önizleme otomatik güncellenir.</p></div>
+<div id="sonuc" hidden>
+<div class="satir" id="arac"><button id="md">Markdown indir</button><button id="txt">.txt indir</button><button id="kopyala">Kopyala</button><button id="yazdir">Yazdır</button></div>
+<div id="kontrol"></div>
+<details id="duzen"><summary>Claude ile düzenle</summary>
+<p>İstemi kopyalayıp Claude’a yapıştır. Her parça için yanıtı ayrı kontrol et. Yalnızca onayladığın bölüm sırası değişir.</p>
+<label>İstem parçası <select id="sayfa"></select></label>
+<textarea id="istem" readonly rows="5" aria-label="Düzenleme istemi"></textarea>
+<button data-kopya="istem">İstemi kopyala</button> <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude'da aç ↗</a>
+<label for="yanit">JSON yanıtı</label><textarea id="yanit" rows="4" maxlength="200000"></textarea>
+<button id="dogrula">Yanıtı kontrol et</button><div id="oneri" role="status"></div></details>
+<nav aria-label="Başlık ağacı"></nav>
+<article></article></div>
+</section>
+</main>
+<div id="durum" role="status"></div>
+</body></html>
